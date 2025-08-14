@@ -1,0 +1,27 @@
+.calorie-chart-wrapper {
+  width: 100%;
+  padding: 10px;
+  background-color: #111827; /* dark background */
+  border-radius: 12px;
+     
+  
+}
+
+.chart-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.toggle-btn {
+  background-color: #2a2a2a;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background-color: #f97316;
+}

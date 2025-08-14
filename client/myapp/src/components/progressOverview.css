@@ -1,0 +1,55 @@
+.progress-overview {
+  background: #1b2230;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  justify-content: space-around;
+  min-height: 150px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.progress-item {
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+
+.progress-item h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: #ccc;
+}
+
+.progress-number {
+  font-size: 1.8rem;
+  color: orange;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.progress-bar {
+  background: #333;
+  height: 6px;
+  border-radius: 3px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: orange;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .progress-overview {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+}

@@ -1,0 +1,423 @@
+:root {
+  --orange: #f97316;
+  --orange-dark: #c2410c;
+  --orange-light: #fdba74;
+  --black: #1a1a1a;
+  --black-light: #2a2a2a;
+  --gray: #333;
+  --white: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: var(--black);
+  border-bottom: 2px solid hsl(30, 100%, 50%);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: padding-left 0.3s ease;
+}
+
+.top-nav.dropdown-open {
+  padding-left: 260px; /* dropdown width + some padding */
+}
+
+/* Logo styles */
+.logo {
+  font-size: 2.0rem;
+  font-weight: bold;
+  color: hsl(30, 100%, 50%);
+  margin-left: 1rem;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.top-nav.dropdown-open .logo {
+  position: static;
+  transform: none;
+  margin-left: 1rem;
+  left: auto;
+}
+
+/* Left navigation container */
+.top-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+/* Hamburger button */
+.hamburger-btn {
+  background: none;
+  border: none;
+  color: hsl(30, 100%, 50%);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 101;
+  font-size: 2.2rem;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.hamburger-btn:hover {
+  color: var(--orange-light);
+}
+
+.top-nav.dropdown-open .hamburger-btn {
+  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Right side navigation elements */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+  padding-right: 0.5rem;
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, hsl(30, 100%, 50%) 60%, var(--orange-light) 100%);
+  color: var(--white);
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  gap: 0.6rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+  letter-spacing: 0.03em;
+  transition: box-shadow 0.2s;
+}
+
+.streak-badge:hover {
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25);
+  transform: scale(1.04);
+}
+
+.profile-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: hsl(30, 100%, 50%);
+  color: var(--black);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  background-color: var(--orange-light);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: fixed;
+  top: 0; /* fixed to very top */
+  left: 0;
+  width: 240px;
+  height: 100%;
+  background-color: var(--black-light);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.2);
+  transform-origin: left;
+  animation: slideInLeft 0.3s ease-out forwards;
+  transition: transform 0.3s ease-out;
+  margin-top: 11px;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dropdown Header */
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid hsl(30, 100%, 50%);
+  background-color: var(--black);
+  position: sticky;
+  top: 0;
+  z-index: 102;
+}
+
+.dropdown-logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: hsl(30, 100%, 50%);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: hsl(30, 100%, 50%);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.close-btn:hover {
+  color: var(--orange-light);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--gray);
+}
+
+.dropdown-item.active {
+  background-color: hsl(30, 100%, 50%);
+  color: var(--white);
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.08);
+}
+
+.dropdown-icon {
+  margin-right: 1rem;
+  color: white;
+  min-width: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.dropdown-icon.active {
+  background-color: var(--orange-dark);
+  color: var(--white);
+  border-radius: 50%;
+  padding: 0.25rem;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--black);
+  margin-top: 60px;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-title {
+  color: hsl(30, 100%, 50%);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.content h2 {
+  color: var(--orange-light);
+  margin-bottom: 1rem;
+}
+
+.content p {
+  color: var(--white);
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background-color: var(--black-light);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  border-left: 4px solid hsl(30, 100%, 50%);
+}
+
+.stat-card h3 {
+  font-size: 1rem;
+  color: hsl(30, 100%, 50%);
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.stat-change {
+  font-size: 0.9rem;
+  color: #4ade80;
+}
+
+.achievement-card {
+  background-color: var(--black-light);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  border-left: 4px solid hsl(30, 100%, 50%);
+}
+
+.achievement-card h3 {
+  color: var(--orange-light);
+  margin-bottom: 0.5rem;
+}
+
+.achievement-card p {
+  color: var(--white);
+  margin-bottom: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .top-nav {
+    padding: 0.75rem 1rem;
+  }
+  
+  .logo {
+    font-size: 1.25rem;
+  }
+  
+  .streak-badge span {
+    display: none;
+  }
+  
+  .stats-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dropdown-menu {
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+.top-nav.dropdown-open .dropdown-menu {
+  transform: translateX(0);
+}
+
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .top-nav {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    order: 1;
+    flex: 1;
+    text-align: center;
+    margin: 0.5rem 0;
+  }
+
+  .hamburger-btn {
+    order: 0;
+  }
+
+  .header-right {
+    order: 2;
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Workout & Meal Cards */
+.workout-list, .meal-plan {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.workout-card, .meal-card {
+  background-color: var(--black-light);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border-left: 4px solid var(--orange);
+}
+
+.workout-card h3, .meal-card h3 {
+  color: var(--orange-light);
+  margin-bottom: 0.5rem;
+}
+
+.workout-card p, .meal-card p {
+  color: var(--white);
+  opacity: 0.9;
+}
+
+/* Page Transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 300ms ease-in;
+}
+.page-exit {
+  opacity: 1;
+}
+.page-exit-active {
+  opacity: 0;
+  transition: all 300ms ease-out;
+}
